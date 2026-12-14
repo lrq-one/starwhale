@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02060a">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>星海来信</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;background:#02060a;color:#eeeef2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 32%,#0b1927,transparent 62%)}
+main{width:min(82vw,440px);margin-top:-4vh}
+svg{width:78px;height:72px;color:#dbeaf5}
+h1{font:400 clamp(28px,6.4vw,40px)/1.5 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.26em;text-indent:.26em;margin:28px 0 32px}
+p,button{font:400 13px/2 system-ui,sans-serif;letter-spacing:.12em}
+p{color:#b6c4d1;margin:1.15em auto 0}
+#bar{height:2px;width:min(200px,60vw);margin:auto;background:#dbeaf528}
+#fill{height:100%;width:0;background:#dbeaf5;transition:width .3s}
+button{padding:6px 22px;border-radius:32px;border:1px solid #dbeaf575;background:transparent;color:inherit;margin-top:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 100 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="50" cy="45" r="31"/><ellipse cx="50" cy="45" rx="48" ry="11.5" transform="rotate(-28 50 45)"/><circle cx="80" cy="17" r="3.1" fill="currentColor" stroke="none"/></svg>
+<h1>星海来信</h1>
+<div id="bar"><div id="fill"></div></div>
+<p id="msg" role="status">正在打开来信</p>
+<button id="retry" hidden>重新加载</button>
+<noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
+</main>
+<script>
+(async function(){
+'use strict';
+const files=[["__resource_8__",["media/18e513c3f8c9b3e8.bin",3060709,"image/jpeg"]],["__resource_7__",["media/1f8f6955d8435734.bin",1441224,"audio/mpeg"]],["__resource_6__",["media/492e9704488af410.bin",1385012,"image/jpeg"]],["__resource_5__",["media/d67a24f9d63aabc7.bin",1053897,"image/jpeg"]],["__resource_4__",["media/e70263fd6329453d.bin",873570,"image/jpeg"]],["__resource_1__",["media/d89945ef1c3ada60.bin",302295,"image/jpeg"]],["__resource_2__",["media/0ad72ec627658877.bin",230992,"image/jpeg"]],["__resource_3__",["media/e340cef792b6d059.bin",128499,"image/jpeg"]],["page",["media/2bcbd97b617178de.bin",64586]],["__resource_0__",["media/1883f6f636de0d79.bin",21036,"font/ttf"]]];
+const $=id=>document.getElementById(id);
+function hint(message,retry=false){
+ $('bar').hidden=true;
+ $('msg').textContent=message;
+ $('retry').hidden=!retry;
+ $('retry').onclick=()=>location.reload();
+}
+const fullLink='请打开包含 # 和后面所有字符的完整链接';
+const fragment=location.hash.slice(1);
+if(!/^[a-zA-Z0-9]{43}$/.test(fragment))return hint(fullLink);
+if(!self.crypto?.subtle)return hint('请用 Safari 或 Chrome 打开完整链接');
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(fragment+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+const total=files.reduce((n,[k,[p,s]])=>n+s,0), loaded=new Map();
+function progress(name,n){
+ loaded.set(name,n);
+ const fraction=[...loaded.values()].reduce((a,b)=>a+b,0)/total;
+ $('fill').style.width=100*fraction+'%';
+ $('msg').textContent='正在打开来信　'+Math.floor(100*fraction)+'%';
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function read(name,url,expected){
+ for(let attempt=0;attempt<3;attempt++){
+  const controller=new AbortController();
+  let timeout;
+  function renew(){clearTimeout(timeout);timeout=setTimeout(()=>controller.abort(),18000)}
+  try{
+   renew();
+   const response=await fetch(url,{signal:controller.signal,cache:attempt?'reload':'default',credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Error('unavailable');
+   let buf;
+   if(response.body?.getReader){
+    const reader=response.body.getReader();buf=new Uint8Array(expected);
+    let offset=0;
+    for(;;){
+     const {done,value}=await reader.read();
+     if(done)break;
+     renew();buf.set(value,offset);offset+=value.length;progress(name,offset);
+    }
+    if(offset!==expected)throw Error('incomplete');
+   }else buf=new Uint8Array(await response.arrayBuffer());
+   if(buf.length!==expected)throw Error('length');
+   progress(name,expected);
+   return buf;
+  }catch(err){if(attempt===2)throw err;await wait(500*(attempt+1))}
+  finally{clearTimeout(timeout)}
+ }
+}
+const parts=new Map();
+async function openPart([token,[url,size,mime]]){
+ const encrypted=await read(token,url,size);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:encrypted.subarray(0,12)},key,encrypted.subarray(12));
+ parts.set(token,token==='page'?new TextDecoder().decode(plain):URL.createObjectURL(new Blob([plain],{type:mime})));
+}
+try{
+ await openPart(files.find(([id])=>id==='page'));
+ const queue=files.filter(([id])=>id!=='page');
+ const worker=async()=>{while(queue.length)await openPart(queue.shift())};
+ await Promise.all(Array.from({length:4},worker));
+ let html=parts.get('page');
+ for(const [name,url] of parts)if(name!=='page')html=html.split(name).join(url);
+ document.open();
+ document.write(html);
+ document.close();
+}catch(err){
+ if(err.name==='OperationError')return hint(fullLink);
+ hint('连接中断了　请重新加载',true);
+}
+})();
+</script>
+</body>
+</html>
