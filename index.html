@@ -95,6 +95,9 @@ try{
  await Promise.all(Array.from({length:4},worker));
  let html=parts.get('page');
  for(const [name,url] of parts)if(name!=='page')html=html.split(name).join(url);
+ // Keep the first rendered frame visible even when the browser suspends CSS animations.
+ const visibilityStyle='<style id="frame-visibility">.ready #wait{display:none}.ready #film{animation:none}</style>';
+ html=html.replace('</head>',visibilityStyle+'</head>');
  document.open();
  document.write(html);
  document.close();
