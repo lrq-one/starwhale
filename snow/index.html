@@ -350,7 +350,14 @@ dialog{color:var(--snow);background:linear-gradient(140deg,#192531,#0a1119);bord
  #siteBar button,#siteBottom button{padding:.41em .58em;font-size:13px}
  #siteGoal{font-size:12px}
 }
-</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-1270c12ab1.js"><!--The MIT License
+
+@media(orientation:portrait) and (max-width:480px){
+ #siteBar{gap:.32em;font-size:13px}
+ #siteBar button{font-size:12px;min-height:36px;padding:.4em .5em}
+ #siteHints{gap:.28em}
+ #placeName{line-height:1.3;white-space:nowrap}
+}
+</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-ec92e95475.js"><!--The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -539,7 +546,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></section>
 <script>
 (()=>{
- const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-4326ac2c84.woff2","program":"night-1270c12ab1.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
+ const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-ec92e95475.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
  const el=id=>document.getElementById(id),root=el('loadingSnow'),bar=root.querySelector('progress'),label=el('introStatus'),retry=el('trySnow')
  window.addEventListener('resize',()=>{root.scrollTop=0;root.scrollLeft=0})
  const buttons=el('initialWork'),caption=el('dispatchTitle'),line=el('firstLine')
@@ -549,7 +556,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  if(stationDemo)save=true
  const initial=save?bytes+later[2]:bytes
  if(save){core.push(later);low.female=later.slice(1);buttons.hidden=true;line.textContent='已找到本机的值夜记录。'}
- if(stationDemo){caption.textContent='七桥东街';line.textContent='从托比家出发　·　跟他跑过道口，追上末班车。'}
+ if(stationDemo){caption.textContent='七桥东街';line.textContent=new URLSearchParams(location.search).has('walk')?'从托比家出发　·　跟他跑过道口，追上末班车。':'在北极喂过驯鹿　·　乘雪橇去托比家。'}
  const picks={id:0,checked:false,packed:false}
  function addButton(text,fn,hot){
    const b=document.createElement('button');b.textContent=text;b.onclick=fn
@@ -733,7 +740,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="notice" role="status"></div>
 <section id="site" hidden>
  <div id="signs"></div>
- <div id="siteBar"><b id="placeName"></b><span id="siteGoal"></span><span id="siteHints"><button id="siteTip" data-act="helpSite">提示</button><button id="retryRoad" data-act="retrySite">重来</button></span><button id="streetNext" data-act="streetNext">去下户</button><button id="routeGo" data-act="routeGo">跟跑</button><button id="siteReturn" data-act="roomSite">回屋</button></div>
+ <div id="siteBar"><b id="placeName"></b><span id="siteGoal"></span><span id="siteHints"><button id="siteTip" data-act="helpSite">提示</button><button id="retryRoad" data-act="retrySite">重来</button></span><button id="streetNext" data-act="streetNext">步行换户</button><button id="routeGo" data-act="routeGo">跟跑</button><button id="siteReturn" data-act="roomSite">走回家</button></div>
  <div id="siteBottom"><div id="siteCaption" aria-live="polite"></div>
  <button id="siteUse" data-act="useSite">靠近</button>
  <div id="siteFinish" hidden><button id="siteEcho" data-act="drift">听窗外</button><button data-act="ask">追问</button><button data-act="judge" class="hot">裁决</button></div></div>
