@@ -184,7 +184,98 @@ dialog{color:var(--snow);background:linear-gradient(140deg,#192531,#0a1119);bord
 @media (orientation:landscape) and (max-height:540px){
  #hud{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px)}
 }
-</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-1a38314f4b.js"><!--The MIT License
+
+/* Object labels live in screen space and follow the projected tabletop. */
+#marks .brief{position:absolute;top:12%;left:50%;transform:translateX(-50%);padding:7px 18px 10px;width:max-content;max-width:min(82vw,670px);border-block:1px solid #fcc77752;color:#fff3d7;background:linear-gradient(90deg,transparent,#07101dea 11% 89%,transparent);font:clamp(15px,1.18vw,20px)/1.55 var(--ser);text-align:center;text-shadow:0 1px 6px #111}
+#marks .brief span{display:block;color:var(--gold);font:12px/1.6 var(--ser);letter-spacing:.18em}
+#marks button.tagged{font:15px var(--ser);width:max-content;min-width:76px;height:auto;border:1px solid #f4cf92a8;padding:8px 12px;border-radius:24px;min-height:39px;color:#fff0ce;background:#0d1a27f2;box-shadow:0 3px 12px #08041075;touch-action:manipulation;will-change:transform}
+#marks button.tagged:before{display:none}
+#marks button.tagged:after{inset:-13px 0 auto;background:#f8d39e;box-shadow:0 0 9px #db8b36}
+#marks button.tagged:nth-child(3):after{inset:-13px 0 auto}
+#marks button.tagged.seen{border-color:#97ceb6b8;background:#0f2425f2;color:#d5f4e6}
+#marks button.tagged.seen:after{background:#78bba0}
+#marks button.tagged:active{background:#483925}
+#pages .duo,#pages .deduction,.steps{display:flex;gap:8px;align-items:stretch}
+#pages .duo button,#pages .deduction button{flex:1;min-width:0;text-align:center;padding:10px 9px;letter-spacing:.025em}
+#pages .deduction button{text-align:left;align-content:start;background:#192532;border-color:#6980907a}
+#pages button.selected,#pages .deduction button.selected{background:#273f40;color:#ffebc1;border-color:#e8c881;box-shadow:0 0 0 1px #edd4a854 inset}
+#pages button.special{color:#b0dfd7;background:#192c32;border-color:#80b6a366;text-align:center}
+#pages .deduction small{line-height:1.6;opacity:.95;color:#c6d4e1;font:13px/1.55 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+#pages .deduction span{color:var(--gold);letter-spacing:.08em}
+#pages .facts,#pages .risk,.ledger{background:#09111a9e;padding:10px 14px;border-left:2px solid #95c2bb;color:#e1e8ee;font-size:15px;line-height:1.68;margin:10px 0}
+#pages .risk{color:#ffe0bf;border-color:#e8a46a;background:#342321b3}
+#pages .label,.instruction,.steps{font:14px/1.55 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;color:#cfdae4;margin:8px 0}
+#pages .label{font-size:13px;color:var(--gold);letter-spacing:.08em;margin-top:15px}
+.steps{gap:4px;font-size:13px}
+.steps span{flex:1;text-align:center;border-bottom:2px solid #94abb344;padding-block:7px;color:#a1b0bf;white-space:nowrap}
+.steps .passed{border-color:#84c4b1;color:#b5e7d7}
+.steps .active{border-color:#f5cd8f;color:#ffe0a9}
+#sheet .ledger{font:14px/1.6 var(--ser);margin:6px 0;padding:6px 11px}
+#sheet .ledger b{display:block}
+#sheet.end{width:min(560px,72vw)}
+#pages button:hover small{color:inherit}
+#pages article details{cursor:pointer}
+#pages article summary{color:#f1d6aa}
+#pages summary::marker{font-size:12px}
+#hud .lead{letter-spacing:.04em}
+#stage header{left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right))}
+#pad{left:max(4%,calc(env(safe-area-inset-left) + 8px))}
+#heights{right:max(4%,calc(env(safe-area-inset-right) + 8px))}
+#sheet:not(.end):not(.right){left:max(var(--pad),env(safe-area-inset-left))}
+#sheet.right{right:max(var(--pad),env(safe-area-inset-right))}
+#hud,#moves,#sheet,#pages button{touch-action:manipulation}
+#sheet,#pages button{touch-action:pan-y}
+#stage:has(#marks .brief) #hud strong{max-width:min(92vw,660px)}
+@media (max-height:560px) and (orientation:landscape){
+ #marks .brief{top:13%;padding:5px 12px;max-width:82%;font-size:14px}
+ #marks .brief span{display:inline;margin-right:10px}
+ #marks button.tagged{min-width:70px;padding:6px 11px;min-height:36px;font-size:14px}
+ #stage #hud .actions{margin-top:3px;gap:6px}
+ #stage #hud button{min-height:38px}
+ #stage #sheet{top:15%;max-height:82%;width:min(43vw,414px)}
+ #stage #sheet.end{width:min(73vw,596px)}
+ #stage #sheet p{font-size:14px}
+ #stage #sheet .actions{gap:6px}
+ #stage #sheet .actions button{min-height:36px;padding:6px 10px}
+ dialog{width:min(81vw,740px);max-height:95svh;padding:8px 20px 15px}
+ #pages h2{font-size:19px;margin:2px 0 6px}
+ #pages p,#pages article{font-size:14px;line-height:1.56;margin:5px 0;padding-block:5px}
+ #pages .facts,#pages .risk{font-size:14px;padding:7px 11px;margin:6px 0}
+ #pages button,#pages .duo button,#pages .deduction button{font-size:14px;margin-top:6px;min-height:37px;padding:7px 10px}
+ #pages button small{font-size:13px;margin-top:3px;line-height:1.5}
+ #close{min-height:32px}
+ #pages .verdicts small{display:block;margin-top:3px}
+ #pages .instruction,.steps{margin:4px 0}
+ #receipt{margin-top:9px;grid-template-columns:repeat(3,1fr);gap:6px}
+ #receipt button{margin:0}
+}
+@media(max-width:560px) and (orientation:portrait){
+ #pages .deduction{display:block}#pages .duo button{font-size:14px;padding:8px}
+ #sheet.end{width:92%}#marks button.tagged{min-width:68px;font-size:14px}
+ #marks .brief{top:16%;max-width:88%;background:#0b1623db}
+ .steps{font-size:12px}
+}
+@media(max-height:359px) and (orientation:landscape){#marks .brief{top:16%}#marks button.tagged{min-height:32px}#stage.room #field{max-width:50%;gap:3px}#stage.room #field button{padding:6px;font-size:12px;min-height:30px}}
+
+
+#stage #sheet .actions button{flex:1 0 auto;white-space:normal;min-width:min-content}
+#stage #sheet .actions{align-items:stretch}
+#stage #sheet .actions button:not(:only-child){flex-basis:auto;max-width:100%;min-width:fit-content}
+#stage #sheet .actions button:only-child{min-width:0}
+#sheet .risk{padding:4px 8px;color:#ffdbaf;font-size:13px}
+#hud .actions:empty{display:none}
+@media(orientation:landscape) and (max-height:575px){
+ #stage #sheet .actions button:not(:only-child){min-width:min(76px,45%);flex:1 0 auto}
+ #stage #sheet .actions button{line-height:1.32}
+ #stage #sheet .actions button.hot{min-width:88px}
+ #stage #sheet .actions button[data-act=search]{min-width:auto}
+ #stage.room #sheet .actions button[data-act=compare]{min-width:auto}
+}
+
+#guide{color:#f4d096;border-color:#f4ce8f73}
+@media(max-width:430px){#stage header{gap:1px}#stage nav button{letter-spacing:.02em;padding-inline:7px}#stage nav{gap:4px}#stage #badge{font-size:13px;gap:4px}}
+@media(max-width:366px){#badge svg{display:none}#guide{padding-inline:5px}}
+</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-15e2b600e5.js"><!--The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -365,7 +456,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="dispatch">
 <div class="postmark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="24"/><path fill="currentColor" stroke="none" d="m32 1 4 26 12-11-11 13 26 3-26 4 11 12-12-11-4 26-4-26-12 11 11-12-26-4 26-3-11-13 12 11Z"/><circle cx="32" cy="32" r="3" fill="#131c28"/></svg>北极工坊　／　平安夜</div>
 <h2 id="dispatchTitle">好孩子名单</h2>
-<p id="firstLine">今夜有十二份礼物。<br>黑袋里却多出一封给你的信。</p>
+<p id="firstLine">十二户人家，十三封信。<br>查证孩子的话，再决定把礼物交给谁。</p>
 <div id="initialWork"><button id="readyList" class="hot">核对名册</button></div>
 <footer><progress max="100" value="0" aria-label="工坊载入进度"></progress>
 <small id="introStatus">正在连接工坊</small><div id="turnSnow">横过手机玩，视野更宽</div>
@@ -373,7 +464,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></section>
 <script>
 (()=>{
- const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-a18bc81ab0.woff2","program":"night-1a38314f4b.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
+ const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-5581db15d0.woff2","program":"night-15e2b600e5.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
  const el=id=>document.getElementById(id),root=el('loadingSnow'),bar=root.querySelector('progress'),label=el('introStatus'),retry=el('trySnow')
  window.addEventListener('resize',()=>{root.scrollTop=0;root.scrollLeft=0})
  const buttons=el('initialWork'),caption=el('dispatchTitle'),line=el('firstLine')
@@ -408,7 +499,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    stage=1;buttons.replaceChildren();caption.textContent='选择第一站'
    const sel=document.createElement('select');sel.setAttribute('aria-label','第一站')
    info.slice(0,11).forEach(([place,name],i)=>sel.add(new Option(place+'  ·  '+name,String(i))))
-   sel.onchange=()=>{picks.id=Number(sel.value);line.textContent=info[picks.id][3]+'。'}
+   sel.onchange=()=>{picks.id=Number(sel.value);line.textContent=info[picks.id][3]+'。'+(picks.id===0?'第一次值夜，建议从面包房开始。':'')}
    sel.onchange();buttons.appendChild(sel);addButton('挑选礼物',choose,true)
  }
  function enter(){
@@ -559,12 +650,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <canvas id="cine" aria-label="左右拖动观察场景"></canvas><div id="marks"></div><div id="held" hidden></div><div id="grade"></div><div id="night"></div>
 <div id="tendrils" hidden></div>
 <header><button id="badge" title="打开手记"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" d="M20 0l2.4 15 10-7-7 10L40 20l-15 2.5 7 10-10-7L20 40l-2.3-15-10 7 7-10L0 20l15-2.5-7-10 10 7Z"/></svg><span id="place">北极工坊</span></button>
-<nav><button id="sound">声音关</button><button id="log">手记</button><button id="prefs" aria-label="设置">···</button></nav></header>
+<nav><button data-act="help" id="guide">玩法</button><button id="sound">声音关</button><button id="log">手记</button><button id="prefs" aria-label="设置">···</button></nav></header>
 <aside id="rotateNote" role="status" hidden><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="2" y="10" width="19" height="11" rx="2.5"/><path d="M5 14v3M19 8a8 8 0 0 0-10-5L6 5m.3-4L6 5l4 .6"/></svg><span>横过手机玩，视野更宽</span><button id="rotateOK" aria-label="关闭提示">×</button></aside>
 <div id="notice" role="status"></div>
 <div id="moves" hidden></div><div id="field"></div><div id="helm" hidden><div id="pilot"></div><div id="pad"><i></i></div><div id="heights"><button id="lift">升</button><button id="drop">降</button></div></div>
 <div class="panel" id="sheet" hidden></div><div id="hud"></div>
-<div id="cover"><div class="cap">逆 雪　 ／　七 桥 镇 的 十 三 扇 窗</div><h1>好孩子名单</h1><p id="opener">今夜要送十二份礼物。袋底却有第十三封信。</p><div class="actions"><button class="hot" id="start">开始巡游</button><button id="quick">选户练习</button><button id="resume" hidden>继续值夜</button></div></div>
+<div id="cover"><div class="cap">逆 雪　 ／　七 桥 镇 的 十 三 扇 窗</div><h1>好孩子名单</h1><p id="opener">核对十二户孩子的证词。第十三封信，写给你。</p><div class="actions"><button class="hot" id="start">开始巡游</button><button id="quick">选户练习</button><button id="resume" hidden>继续值夜</button></div></div>
 <div id="curtain"></div>
 <dialog id="dlg"><div class="row"><div id="tag"></div><button id="close" aria-label="关闭">×</button></div><div id="pages"></div></dialog>
 </main></body></html>
