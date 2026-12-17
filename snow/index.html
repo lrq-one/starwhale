@@ -370,7 +370,34 @@ dialog{color:var(--snow);background:linear-gradient(140deg,#192531,#0a1119);bord
 #seal:before{content:"";position:absolute;inset:5px;border:1px solid #e8ba72b0;border-radius:50%;background:radial-gradient(#1a3741,#050b12)}
 #seal svg{width:54%;position:relative;pointer-events:none}
 #seal:active svg{filter:drop-shadow(0 0 6px #ed9a33);transform:rotate(14deg)}
-</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-30b8f747e3.js"><!--The MIT License
+
+#depthRun{position:fixed;inset:0;z-index:9;pointer-events:none;--a:#acfff0;--b:#ffd799;--u:clamp(54px,12.8vh,90px);color:#ebfff8;user-select:none}
+#depthRun button{pointer-events:auto;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#stage.hunting #pad{bottom:max(7%,env(safe-area-inset-bottom));background:#08172590;border-color:#9cf4ea88}
+#stage.hunting #pad i{background:#c2e8d4}
+.hunting #grade{background:linear-gradient(#020611c9,transparent 22%,transparent 72%,#030811e0),radial-gradient(ellipse,#10294400 49%,#04141c77)}
+.tideTop{display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(3.8%,env(safe-area-inset-top));left:max(4vw,env(safe-area-inset-left));right:max(4vw,env(safe-area-inset-right));font:16px var(--ser);text-shadow:0 2px 4px #000}
+.tideTop b{font-size:clamp(17px,3.45vh,27px);letter-spacing:.12em;font-weight:400;color:var(--b)}
+.tideTop span{margin-left:16px;border-left:1px solid #daae737c;padding-left:14px;font-size:.84em;letter-spacing:.1em}
+.nightKeys{display:flex;gap:9px}.nightKeys button{font-size:14px;padding:6px 10px;min-height:36px;background:#031221b5;border:1px solid #edc88675}
+#orders{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:52%;font:clamp(14px,2.57vh,21px)/1.52 var(--ser);letter-spacing:.04em;text-shadow:0 1px 4px #000,0 1px 12px #000;text-align:center}
+#orders b{font-weight:400;color:var(--b)}#orders small{display:block;color:#deedea;font-size:.86em}
+#claws{position:absolute;bottom:max(6.5%,env(safe-area-inset-bottom));right:max(4vw,env(safe-area-inset-right));width:calc(var(--u)*2.72);height:calc(var(--u)*2.74)}
+#claws button{position:absolute;display:flex;flex-direction:column;gap:0;justify-content:center;align-items:center;color:var(--a);padding:0;width:var(--u);height:var(--u);border:1px solid #86dbd7ad;border-radius:50%;background:radial-gradient(ellipse at 40% 27%,#174050d6,#061120f3 85%);box-shadow:0 3px 17px #001021a6,inset 0 0 0 3px #06101a,inset 0 0 0 4px #9df5e824}
+#claws button:active{filter:brightness(1.62);transform:scale(.96)}
+#claws svg{width:48%;height:48%;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#claws small{font-size:clamp(10px,1.72vh,14px);letter-spacing:.09em;line-height:1.15}
+#claws #lash,#claws #feast{bottom:0;right:0;width:calc(var(--u)*1.34);height:calc(var(--u)*1.34);border-color:#ffd78e;color:#ffe1ac}
+#claws #feast{background:radial-gradient(ellipse at top,#8f4b36,#240c18)}
+#rush,#spare{bottom:0;left:0}#bellow{top:0;right:0}
+#crosshair,#lure{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;filter:drop-shadow(0 1px 4px #061221)}
+#crosshair:before,#crosshair:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--a);clip-path:polygon(0 0,100% 0,100% 30%,0 30%,0 70%,100% 70%,100% 100%,0 100%)}
+#crosshair:after{transform:rotate(90deg)}#crosshair i{position:absolute;inset:44%;background:#fff4cc;transform:rotate(45deg)}
+#lure{border:1px solid #fff5ce99;border-radius:50%;width:61px;height:61px}
+@media(orientation:portrait){#orders{width:95%;bottom:27%}#depthRun{--u:59px}.tideTop span{display:block;margin:2px 0;border:0;padding:0}.tideTop b{font-size:16px}}
+@media(max-height:475px){#orders{width:49%;left:48%;font-size:13px}.nightKeys button{font-size:12px;min-height:32px}#depthRun{--u:52px}}
+
+</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-f76616d8ae.js"><!--The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -559,17 +586,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></section>
 <script>
 (()=>{
- const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-30b8f747e3.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
+ const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-f76616d8ae.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
  const el=id=>document.getElementById(id),root=el('loadingSnow'),bar=root.querySelector('progress'),label=el('introStatus'),retry=el('trySnow')
  window.addEventListener('resize',()=>{root.scrollTop=0;root.scrollLeft=0})
  const buttons=el('initialWork'),caption=el('dispatchTitle'),line=el('firstLine')
  let failed=false,available=false,used=false,done=false,finish,stage=0,save=false
  try{save=!!JSON.parse(localStorage.getItem('seven-night-trip-1'))}catch{}
  const stationDemo=new URLSearchParams(location.search).get('scene')==='6'
- if(stationDemo)save=true
+ const freeRoam=new URLSearchParams(location.search).get('mode')==='hunt'
+ if(stationDemo||freeRoam)save=true
  const initial=save?bytes+later[2]:bytes
  if(save){core.push(later);low.female=later.slice(1);buttons.hidden=true;line.textContent='已找到本机的值夜记录。'}
  if(stationDemo){caption.textContent='七桥东街';line.textContent=new URLSearchParams(location.search).has('walk')?'从托比家出发　·　跟他跑过道口，追上末班车。':'在北极喂过驯鹿　·　乘雪橇去托比家。'}
+ if(freeRoam){
+  root.querySelector('.postmark').lastChild.textContent='七桥镇　／　自由漫游'
+  caption.textContent='深渊行者'
+  line.textContent='拖动左侧摇杆移动。点人抓取，抓住后可松开或吞噬。这里的操作不会写进主线。'
+ }
  const picks={id:0,checked:false,packed:false}
  function addButton(text,fn,hot){
    const b=document.createElement('button');b.textContent=text;b.onclick=fn
@@ -671,7 +704,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   lastUpdate=performance.now()
   const size=received.reduce((sum,n)=>sum+n,0)
   bar.value=95*size/initial
-  label.textContent=(stationDemo?'车站　':'工坊　')+Math.floor(size/1024)+' / '+Math.ceil(initial/1024)+' KB'
+  label.textContent=(freeRoam?'街区　':stationDemo?'车站　':'工坊　')+Math.floor(size/1024)+' / '+Math.ceil(initial/1024)+' KB'
  }
  async function download([url,start,size],index){
   if(received[index]===size)return
@@ -719,10 +752,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  }
  async function begin(){
   if(used)return
-  used=true;failed=false;retry.hidden=true;label.textContent=stationDemo?'正在连接车站':'正在连接工坊'
+  used=true;failed=false;retry.hidden=true;label.textContent=freeRoam?'正在连接小镇':stationDemo?'正在连接车站':'正在连接工坊'
   try{
     await Promise.all(core.map(download))
-    bar.value=97;label.textContent=stationDemo?'正在点亮站台':'正在点亮工坊'
+    bar.value=97;label.textContent=freeRoam?'正在唤醒黑潮':stationDemo?'正在点亮站台':'正在点亮工坊'
     await Promise.all(Object.entries(low).map(async([key,[begin,n]])=>{
       const view=data.subarray(begin,begin+n)
       if(key==='male'||key==='female'){bank.resources[key]=view;return}
@@ -761,9 +794,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="work"  hidden><div id="workHead"><b id="workLabel"></b><span id="workGauge"></span></div><div id="workFoot"><div id="workWords"><div id="workLine" aria-live="polite"></div><div id="helpLine"></div></div><div id="workTools"></div></div></section>
 <div id="moves"  hidden></div><div id="field"></div><div id="helm" hidden><div id="pilot"></div><div id="pad"><i></i></div><div id="heights"><button id="lift">升</button><button id="drop">降</button></div></div>
 <div class="panel" id="sheet" hidden></div><div id="hud"></div>
-<div id="cover"><div class="cap">逆 雪　 ／　七 桥 镇 的 十 三 扇 窗</div><h1>好孩子名单</h1><p id="opener">核对十二户孩子的证词。第十三封信，写给你。</p><div class="actions"><button class="hot" id="start">开始巡游</button><button id="quick">选户练习</button><button id="resume" hidden>继续值夜</button></div></div>
+<div id="cover"><div class="cap">逆 雪　 ／　七 桥 镇 的 十 三 扇 窗</div><h1>好孩子名单</h1><p id="opener">核对十二户孩子的证词。第十三封信，写给你。</p><div class="actions"><button class="hot" id="start">开始巡游</button><button id="freeNight">黑潮漫游</button><button id="quick">选户练习</button><button id="resume" hidden>继续值夜</button></div></div>
 <div id="curtain"></div>
 <dialog id="dlg"><div class="row"><div id="tag"></div><button id="close" aria-label="关闭">×</button></div><div id="pages"></div></dialog>
+<section id="depthRun" hidden>
+ <div class="tideTop"><div><b id="tideStreet"></b><span id="souls"></span></div>
+ <div class="nightKeys"><button id="hush" aria-label="切换声音"></button><button id="returnCoat">收起变身</button></div></div>
+ <div id="crosshair"><i></i></div><div id="lure"></div>
+ <div id="orders"><b id="huntWord"></b><small id="huntHelp"></small></div>
+ <div id="claws">
+ <button id="bellow" aria-label="深海咆哮　逼出藏身者"><svg viewBox="0 0 48 48"><path d="M24 6q-4 13-12 21l12-5 12 5Q28 19 24 6ZM8 19q-13 14 12 19M40 19q13 14-12 19M14 29q10 6 20 0M4 38q20 12 40 0"/></svg><small>咆哮</small></button>
+ <button id="rush" aria-label="冲刺"><svg viewBox="0 0 48 48"><path d="m10 10 19 14-19 14 8-14zM24 10l18 14-18 14M5 20h9M5 28h9"/></svg><small>冲刺</small></button>
+ <button id="lash" aria-label="触手抓取"><svg viewBox="0 0 56 56"><path d="M9 45Q6 23 33 24C51 25 45 6 35 12Q31 15 36 18C28 19 27 7 37 6C55 5 58 36 35 35Q12 35 17 50Z"/><path d="M19 26Q9 15 24 9Q16 17 25 23M21 45Q30 38 42 42Q53 43 52 30"/><circle cx="18" cy="33" r="1.7"/><circle cx="25" cy="29" r="1.4"/><circle cx="32" cy="28" r="1.1"/></svg><small>抓取</small></button>
+ <button id="feast" aria-label="吞噬"><svg viewBox="0 0 48 48"><path d="M3 19Q24 4 45 19Q24 58 3 19ZM9 16l7 11 2-14 6 8 6-8 2 14 7-11M17 35l3-6 4 8 4-8 3 6"/></svg><small>吞噬</small></button>
+ <button id="spare" aria-label="松开"><svg viewBox="0 0 48 48"><path d="M17 9H8v9M31 9h9v9M17 39H8v-9m23 9h9v-9M11 11l26 26m0-26L11 37"/></svg><small>松开</small></button>
+ </div>
+</section>
 <aside id="diveMask" hidden>
  <div class="deepHead">名 册　 ／　 黑 铃</div>
  <button id="ebb">收起黑铃</button>
