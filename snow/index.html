@@ -465,7 +465,50 @@ dialog{color:var(--snow);background:linear-gradient(140deg,#192531,#0a1119);bord
 #signs .way.directed span{color:#281903;background:#ffe5ab;border:1px solid #fff2cc;text-shadow:none;box-shadow:0 0 0 2px #fad39442,0 4px 20px #ca852480}
 #signs .way.directed i{color:#4c2c06;background:#ffe198}
 
-</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-85d9360efd.js"><!--The MIT License
+
+/* Casebook. Blue marks only the active question and the player's own choices. */
+.fieldHead{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;font-size:clamp(16px,2.2vw,27px)}
+.fieldHead button{min-height:39px;padding:.42em .9em;background:#0d192ae0;border:1px solid #b6c9da9a;border-radius:4px;font-size:.86em;white-space:nowrap}
+#turnScene .decisionBody{max-width:min(97vw,60em)}
+#turnScene .actions{flex-wrap:wrap;justify-content:center;gap:7px}
+#turnScene .actions button{min-width:6em;padding:.55em .94em}
+#turnScene .actions button:hover,#turnScene .actions .seenFact{background:#163446;color:#e1f0ff;border-color:#8daaba}
+.caseTip,.caseExplain{color:#c9d5de;font-size:.93em;line-height:1.5}
+dialog:has(.caseBoard){width:min(980px,96vw);max-height:97svh;padding:14px 23px 20px}
+dialog:has(.reasonView){width:min(810px,96vw)}
+.caseSplit{display:grid;grid-template-columns:38% 1fr;gap:15px;height:clamp(140px,49svh,390px);margin:.7em 0}
+.issues,.notesPane{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98b3c5 #141e2a;scroll-padding-top:5px;padding-right:3px}
+#pages :is(.caseBoard,.ruleActions,.caseButtons) button,#pages button.stampIt{background:#101e2b;border:1px solid #b0c8d644;color:#edf0f5;font-size:clamp(14px,1.24vw,19px);line-height:1.5;text-align:left;margin:0;padding:10px 13px;min-height:40px}
+#pages .caseSplit button{display:block;width:100%;margin:0 0 7px}
+#pages .issues button{display:grid;grid-template-columns:1.5em 1fr;gap:5px}
+.issues i{font-style:normal;color:#eac68d;font-size:1.1em}
+#pages .issues small{display:block;font-size:.9em;line-height:1.42;color:#b5d6e8}
+#pages .notesPane button span{color:#e8c997}
+#pages .caseBoard button:is(.focusSlot,.pinned),#pages button.stampIt{border-color:#94c6de;background:#1e374b}
+#pages .caseBoard button.focusSlot{box-shadow:3px 0 0 #a3d9fa inset}
+#pages :is(.caseButtons,.ruleActions){display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+#pages :is(.caseButtons,.ruleActions) button{width:auto;flex:1 0 auto;text-align:center}
+#pages .caseButtons button.toVerdict{border-color:#9baeba}
+#pages .ruleActions{margin:15px auto 10px}
+#pages .ruleActions button{flex:1 1 28%;background:#1c3042;border-color:#96afbe}
+#pages .argLine{display:grid;grid-template-columns:minmax(8em,34%) 1fr;gap:5px 14px;padding:10px 0;border-top:1px solid #a8c8df30;font-size:.97em;line-height:1.55}
+.argLine b{font-weight:500;color:#f3d9a7}
+#pages .argLine small{grid-column:1/-1;color:#b3cedc;line-height:1.45}
+@media(max-height:540px),(max-width:680px){
+ dialog:has(.caseBoard),dialog:has(.reasonView){padding:8px 14px 11px}
+ .caseSplit{gap:9px;margin:6px 0;height:clamp(125px,calc(95svh - 138px),305px)}
+ #pages :is(.caseBoard,.ruleActions,.caseButtons) button,#pages button.stampIt{font-size:14px;line-height:1.39;padding:7px 9px;min-height:37px}
+ #pages .caseSplit button{margin-bottom:5px}
+ #pages .argLine{font-size:14px;padding:6px 0}
+ #pages .ruleActions{margin:8px auto 6px}
+ .caseExplain,.caseTip{font-size:13px}
+}
+@media(orientation:portrait) and (max-width:680px){
+ .caseSplit{grid-template-columns:1fr;grid-template-rows:39% 1fr;height:55svh}
+ #turnScene .actions button{font-size:13px}
+}
+
+</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-029568dd78.js"><!--The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -654,7 +697,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></section>
 <script>
 (()=>{
- const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-85d9360efd.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
+ const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-029568dd78.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
  const el=id=>document.getElementById(id),root=el('loadingSnow'),bar=root.querySelector('progress'),label=el('introStatus'),retry=el('trySnow')
  window.addEventListener('resize',()=>{root.scrollTop=0;root.scrollLeft=0})
  const buttons=el('initialWork'),caption=el('dispatchTitle'),line=el('firstLine')
@@ -858,7 +901,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div id="siteBar"><b id="placeName"></b><span id="siteGoal"></span><span id="siteHints"><button id="siteTip" data-act="helpSite">提示</button><button id="retryRoad" data-act="retrySite">重来</button></span><button id="streetNext" data-act="streetNext">步行换户</button><button id="routeGo" data-act="routeGo">跟跑</button><button id="siteReturn" data-act="roomSite">走回家</button></div>
  <div id="siteBottom"><div id="siteCaption" aria-live="polite"></div>
  <button id="siteUse" data-act="useSite">靠近</button>
- <div id="siteFinish" hidden><button id="siteTurn" data-act="turn" class="hot">当场验证</button><button id="siteEcho" data-act="drift">听窗外</button><button data-act="ask">追问</button><button data-act="judge">现场裁决</button></div></div>
+ <div id="siteFinish" hidden><button id="siteTurn" data-act="turn" class="hot">查看现场</button><button id="siteEcho" data-act="drift">听窗外</button><button data-act="ask">追问</button><button data-act="judge">整理依据</button></div></div>
 </section>
 <section id="work"  hidden><div id="workHead"><b id="workLabel"></b><span id="workGauge"></span></div><div id="workFoot"><div id="workWords"><div id="workLine" aria-live="polite"></div><div id="helpLine"></div></div><div id="workTools"></div></div></section>
 <div id="moves"  hidden></div><div id="field"></div><div id="helm" hidden><div id="pilot"></div><div id="pad"><i></i></div><div id="heights"><button id="lift">升</button><button id="drop">降</button></div></div>
