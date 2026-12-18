@@ -508,7 +508,62 @@ dialog:has(.reasonView){width:min(810px,96vw)}
  #turnScene .actions button{font-size:13px}
 }
 
-</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-029568dd78.js"><!--The MIT License
+
+#turnScene:has(.hearing){padding:0;background:linear-gradient(#050b16e5,transparent 23%,transparent 57%,#030b18ea 79%,#060c15 99%)}
+.hearing{position:absolute;inset:0;pointer-events:auto;font-family:var(--ser);touch-action:none;--sz:clamp(15px,min(2vw,4.1svh),26px);font-size:var(--sz)}
+.hearing button{padding:.46em .99em;font-size:.93em;background:linear-gradient(#152638ef,#0a1322f2);border:1px solid #b9c6d47d;color:#f8efdf;min-height:35px;line-height:1.25;white-space:nowrap;touch-action:none;border-radius:4px}
+.hearing .xTop{position:absolute;top:max(2.4%,env(safe-area-inset-top));left:max(2.2%,env(safe-area-inset-left));right:max(2.2%,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.4}
+.xTop strong{font-weight:500;color:#ffe9c3;font-size:1.12em;letter-spacing:.05em}
+.xTop button{font-size:.83em}
+.witnessLine{position:absolute;inset:15% 0 36%;display:grid;grid-template-columns:repeat(3,1fr);padding:0 3%}
+#turnScene .voicePin{display:flex;gap:.32em;align-items:flex-end;justify-content:center;font-weight:500;padding:0 0 .46em;position:relative;border:none;background:linear-gradient(transparent 76%,#071626aa 99%);text-shadow:0 1px 7px #000,1px 2px 3px #000}
+#turnScene .voicePin i{font-style:normal;opacity:.87}
+.voicePin.memory{color:#b3e7f7}
+#turnScene .voicePin.speaking{background:linear-gradient(transparent 73%,#0d2e3dce 99%);box-shadow:0 2px 0 #b5e8ea;color:#f5f8ff}
+#turnScene .voicePin.present.speaking{color:#ffe0a1;box-shadow:0 2px 0 #f8d397}
+#turnScene #exhibit{position:absolute;top:35%;left:60.4%;width:14%;height:33%;background:none;border:none;padding:0;cursor:grab;display:flex;align-items:flex-end;justify-content:center}
+#exhibit span{border:1px solid #f0d49699;box-shadow:0 0 16px #f1ad6538;background:#1a1825e8;border-radius:16px;padding:.24em .58em;font-size:.9em;color:#ffe2ae}
+.xFoot{position:absolute;bottom:max(2%,env(safe-area-inset-bottom));left:3%;width:94%}
+.xHint{color:#b8d4e3;font-size:.88em;line-height:1.37;margin:.28em 0 .4em}
+.statement{font-size:1em;line-height:1.38;text-wrap:balance;text-shadow:0 2px 5px #030811,0 1px 2px #010101}
+.statement em{color:#ffdea8;font-style:normal}
+.xChoices{display:flex;justify-content:center;gap:.68em}
+.xChoices button{min-width:7.2em;max-width:31%;white-space:normal;min-height:37px}
+.hearing button:active{color:#c1f6ff;transform:translateY(1px)}
+@media(max-height:450px){
+ .hearing{--sz:clamp(13px,3.86svh,16px)}
+ .hearing .xFoot{bottom:max(1.6%,calc(env(safe-area-inset-bottom) * .68))}
+ .xChoices button{padding:.37em .76em;min-height:34px}
+ .xHint{margin:.21em 0 .32em}
+}
+@media(orientation:portrait){
+ .hearing{--sz:14px}
+ .hearing .voicePin{font-size:12px}
+ .witnessLine{bottom:41%}
+ .xChoices button{min-width:0;padding:.47em .68em}
+ .xFoot{bottom:6%}
+ #turnScene #exhibit{height:31%;left:60%;width:17%}
+}
+
+#prologue:not([hidden]){display:grid;place-items:center;position:fixed;inset:0;z-index:20000;background:#020408;outline:none;color:#efddba}
+#reel{width:100%;height:100%;position:absolute;object-fit:contain;inset:0}
+#prologue button{position:absolute;font-size:clamp(13px,1vw,18px);background:#03091294;color:#f7eacb;border:1px solid #dcb47766;padding:8px 14px;min-height:38px}
+#filmWait{position:absolute;font-size:16px;pointer-events:none;letter-spacing:.12em}
+#filmSkip,#filmAudio{right:max(env(safe-area-inset-right),3vw)}
+#filmSkip{top:max(env(safe-area-inset-top),3vh)}
+#filmAudio{bottom:max(env(safe-area-inset-bottom),3vh)}
+#filmPlay{inset:0;margin:auto;width:max-content;height:max-content}
+#prologue [hidden]{display:none!important}
+/* A change from a short line of speech to a long result must never move a tap target. */
+#siteBottom.readyToQuestion{flex-direction:column;gap:.26em;align-items:center}
+#siteBottom.readyToQuestion #siteCaption{text-align:center;max-width:min(54vw,42em);pointer-events:none}
+#siteBottom.readyToQuestion #siteFinish{justify-content:center;max-width:100%}
+#siteBottom:not(.readyToQuestion) #siteCaption{width:min(50vw,34em);text-align:center}
+@media(orientation:portrait){
+ #siteBottom.readyToQuestion #siteCaption,#siteBottom:not(.readyToQuestion) #siteCaption{width:92vw;max-width:92vw}
+}
+
+</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-ad401b01cc.js"><!--The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -697,7 +752,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></section>
 <script>
 (()=>{
- const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-029568dd78.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
+ const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-ad401b01cc.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
  const el=id=>document.getElementById(id),root=el('loadingSnow'),bar=root.querySelector('progress'),label=el('introStatus'),retry=el('trySnow')
  window.addEventListener('resize',()=>{root.scrollTop=0;root.scrollLeft=0})
  const buttons=el('initialWork'),caption=el('dispatchTitle'),line=el('firstLine')
@@ -887,6 +942,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 })()
 </script>
 
+<section id="prologue" tabindex="-1" aria-label="序章 第十三封信" hidden><video id="reel" playsinline webkit-playsinline preload="none" data-src="overture-71a03ac97b.mp4"></video><span id="filmWait">第十三封信　·　正在放映</span><button id="filmSkip">跳过序章</button><button id="filmAudio">开启声音</button><button id="filmPlay" hidden>播放序章</button></section>
 <main id="stage">
 <canvas id="view" aria-label="拖动画面环视"></canvas>
 <canvas id="cine" aria-label="左右拖动观察场景"></canvas><div id="marks"></div><div id="held" hidden></div><div id="grade"></div><div id="night"></div>
@@ -901,7 +957,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div id="siteBar"><b id="placeName"></b><span id="siteGoal"></span><span id="siteHints"><button id="siteTip" data-act="helpSite">提示</button><button id="retryRoad" data-act="retrySite">重来</button></span><button id="streetNext" data-act="streetNext">步行换户</button><button id="routeGo" data-act="routeGo">跟跑</button><button id="siteReturn" data-act="roomSite">走回家</button></div>
  <div id="siteBottom"><div id="siteCaption" aria-live="polite"></div>
  <button id="siteUse" data-act="useSite">靠近</button>
- <div id="siteFinish" hidden><button id="siteTurn" data-act="turn" class="hot">查看现场</button><button id="siteEcho" data-act="drift">听窗外</button><button data-act="ask">追问</button><button data-act="judge">整理依据</button></div></div>
+ <div id="siteFinish" hidden><button id="siteTurn" data-act="turn" class="hot">敲铃质询</button><button id="siteEcho" data-act="drift">听窗外</button><button data-act="ask">追问</button><button data-act="judge">书面举证</button></div></div>
 </section>
 <section id="work"  hidden><div id="workHead"><b id="workLabel"></b><span id="workGauge"></span></div><div id="workFoot"><div id="workWords"><div id="workLine" aria-live="polite"></div><div id="helpLine"></div></div><div id="workTools"></div></div></section>
 <div id="moves"  hidden></div><div id="field"></div><div id="helm" hidden><div id="pilot"></div><div id="pad"><i></i></div><div id="heights"><button id="lift">升</button><button id="drop">降</button></div></div>
