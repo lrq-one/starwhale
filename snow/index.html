@@ -397,7 +397,75 @@ dialog{color:var(--snow);background:linear-gradient(140deg,#192531,#0a1119);bord
 @media(orientation:portrait){#orders{width:95%;bottom:27%}#depthRun{--u:59px}.tideTop span{display:block;margin:2px 0;border:0;padding:0}.tideTop b{font-size:16px}}
 @media(max-height:475px){#orders{width:49%;left:48%;font-size:13px}.nightKeys button{font-size:12px;min-height:32px}#depthRun{--u:52px}}
 
-</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-f76616d8ae.js"><!--The MIT License
+
+/* The compass and the current question are readable on a short phone. */
+#stage.room:not(.outdoors) #field:not(.isOpen) button:not([data-act=moreRoom]){display:none}
+#stage.room #field.isOpen{flex-direction:column;flex-wrap:wrap-reverse;max-height:41vh;gap:4px;z-index:5}
+#stage.room #field.isOpen button{background:#0c1824f2;border-color:#baa77663;margin:0}
+#stage.room #field:not(.isOpen) [data-act=moreRoom]{color:#d0deeb;background:#0c1726ba;border:1px solid #ddd2ae44;border-radius:4px}
+#stage.room:not(.outdoors) #hud strong:has(.fieldNote){margin-bottom:5px;max-width:min(66vw,710px);width:max-content;background:linear-gradient(96deg,#07142036,#081525d9 13%,#081525e3 87%,#0714202b);padding:.32em 2.2em;line-height:1.45}
+.caseTitle{font-size:.84em;color:#e3e6ea;letter-spacing:.018em;max-width:30em;text-wrap:balance;margin-bottom:3px}
+.caseTitle span,.ledgerStats b{color:#ffdb9b}
+.caseGoal{display:block;color:#ffe8b2;font-weight:500;text-wrap:balance;letter-spacing:.06em}
+#stage.room #hud .hot{box-shadow:0 0 0 2px #14202d,0 0 0 3px #e4c78b94}
+#stage.room #hud .hot:before{content:'✦';font-size:.75em;margin-right:.5em}
+.pathWords,.ledgerStats,.discovery{display:flex;align-items:center;gap:.9em}
+.pathWords{margin:1.1em 0;justify-content:space-between;font-size:.92em}
+.pathWords b,.discovery b,.ledgerStats b{font-weight:500}
+.pathWords b:first-child,.discovery b,.pathWords i{color:#f5d69b;white-space:nowrap}
+.ledgerStats{margin:.82em 0 .6em;padding:.62em .42em;border-block:1px solid #ddcea932;background:#1124357a;justify-content:space-around;gap:5px}
+.ledgerStats span{font-size:.86em;color:#bac9d4;white-space:nowrap}
+.ledgerStats b{margin-left:.48em;font-size:1.1em}
+.discovery{padding:.38em 0;border-bottom:1px solid #fadcac22;line-height:1.45}
+.caution{padding-top:.55em;color:#ffce95;font-size:.92em}
+#stage.verifying :is(#hud,#field,#helm,#moves,#work,#site,header,#notice,#wayLight){display:none!important}
+#turnScene{position:fixed;z-index:12;inset:0;background:linear-gradient(#07101cbc,transparent 18%,transparent 55%,#050d18b8 79%,#050b15fa);color:#fbf1df;display:flex;flex-flow:column;align-items:center;justify-content:space-between;cursor:default;text-align:center;padding:max(var(--pad),env(safe-area-inset-top)) var(--pad) max(var(--bot),env(safe-area-inset-bottom));font-family:var(--ser);text-shadow:0 2px 6px #000,0 0 15px #020915}
+.decisionHead{color:#fada9f;letter-spacing:.16em;font-size:clamp(15px,1.46vw,23px)}
+.decisionBody{font-size:clamp(16px,min(1.8vw,2.65vh),27px);max-width:min(95vw,41em);line-height:1.5;text-wrap:balance}
+.decisionBody strong{font-weight:500}
+.decisionBody p{color:#ffdc9d;margin:.25em 0 0;font-size:.95em}
+.decisionBody .actions{display:flex;margin:1em auto .38em;gap:.7em;pointer-events:auto}
+.decisionBody button{font-size:.94em;min-width:9em;background:#0a1928ec;padding:.68em 1em;border:1px solid #e8c58b9a;border-radius:4px}
+.decisionBody button.hot,.decisionBody button:hover{background:#ffdda0;color:#151a26}
+.decisionBody button[data-act=leaveTurn]{min-width:0;background:transparent;border-color:transparent;color:#d6dbe0}
+#wayLight{position:fixed;z-index:5;top:0;left:0;width:28px;height:28px;pointer-events:none;will-change:transform}
+#wayLight:before,#wayLight:after{content:'';position:absolute;inset:0;border:1.5px solid #ffdf98;border-radius:50%;box-shadow:0 0 12px #ffba42b8,inset 0 0 6px #f4b95273}
+#wayLight:after{animation:sendRipple 1.95s infinite ease-out}
+@keyframes sendRipple{0%{transform:scale(.82)}80%,100%{transform:scale(2.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){#wayLight:after{animation:none}}
+@media(max-height:530px) and (orientation:landscape){
+ .pathWords{font-size:13px;gap:6px;margin:.65em 0}
+ .decisionBody{font-size:15px}.decisionBody .actions{margin-top:9px;gap:6px}
+ .decisionBody button{min-width:8.5em;min-height:40px;padding:7px 12px}
+ #stage.room #hud strong:has(.fieldNote){font-size:15px;max-width:62vw;padding:4px 1em;line-height:1.35}
+ .caseTitle{font-size:13px;max-width:31em}
+ #stage.room #hud .actions{gap:6px;max-width:70vw}
+ #stage.room #hud .actions button{padding:6px 9px;min-height:36px;min-width:0}
+ #stage.room #hud .actions button.hot{min-width:0}
+ #stage.room #field{top:54px}
+ #stage.room #field button{min-height:32px;padding:4px 8px;font-size:13px}
+ #siteBottom{gap:6px}
+ #siteFinish{gap:4px}
+ #siteFinish button,#workTools button{padding:6px 8px;white-space:nowrap}
+ #workTools{gap:4px}
+ #turnScene{padding-top:12px}
+ .ledgerStats{font-size:14px}
+}
+@media(orientation:portrait){.pathWords{flex-wrap:wrap;gap:.4em}.pathWords i{display:none}.decisionBody button{min-width:6em}#stage.room #hud strong:has(.fieldNote){max-width:92vw;padding:5px}.ledgerStats{flex-wrap:wrap}}
+
+
+#speechCue{position:absolute;left:0;top:0;max-width:min(48vw,390px);text-wrap:pretty;border-left:2px solid #f1c783;background:linear-gradient(100deg,#0d131fe8,#111826c7);font-size:clamp(12px,1.76vw,18px);padding:.4em .86em;line-height:1.5;z-index:4;pointer-events:none;color:#fff6e1;box-shadow:0 5px 12px #0004;will-change:transform}
+#speechCue:after{content:'';position:absolute;left:50%;bottom:-7px;border:7px solid transparent;border-bottom:none;border-top-color:#101725e3}
+#stage.verifying #speechCue{display:none}
+#wayLight{transition:transform .38s ease-out}
+@media(max-width:780px){#siteFinish button,#workTools button{padding:5px 8px;font-size:12px}#siteFinish,#workTools{flex-wrap:wrap}}
+
+
+#signs .way.directed{z-index:2}
+#signs .way.directed span{color:#281903;background:#ffe5ab;border:1px solid #fff2cc;text-shadow:none;box-shadow:0 0 0 2px #fad39442,0 4px 20px #ca852480}
+#signs .way.directed i{color:#4c2c06;background:#ffe198}
+
+</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-85d9360efd.js"><!--The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -578,7 +646,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="dispatch">
 <div class="postmark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="24"/><path fill="currentColor" stroke="none" d="m32 1 4 26 12-11-11 13 26 3-26 4 11 12-12-11-4 26-4-26-12 11 11-12-26-4 26-3-11-13 12 11Z"/><circle cx="32" cy="32" r="3" fill="#131c28"/></svg>北极工坊　／　平安夜</div>
 <h2 id="dispatchTitle">好孩子名单</h2>
-<p id="firstLine">十二户人家，十三封信。<br>查证孩子的话，再决定把礼物交给谁。</p>
+<p id="firstLine">以圣诞老人的身份走访十二户，查清第十三封信的来历。<br>第一次玩，先到面包房查一块失踪的饼干。</p>
 <div id="initialWork"><button id="readyList" class="hot">核对名册</button></div>
 <footer><progress max="100" value="0" aria-label="工坊载入进度"></progress>
 <small id="introStatus">正在连接工坊</small><div id="turnSnow">横过手机玩，视野更宽</div>
@@ -586,7 +654,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></section>
 <script>
 (()=>{
- const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-f76616d8ae.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
+ const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-85d9360efd.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
  const el=id=>document.getElementById(id),root=el('loadingSnow'),bar=root.querySelector('progress'),label=el('introStatus'),retry=el('trySnow')
  window.addEventListener('resize',()=>{root.scrollTop=0;root.scrollLeft=0})
  const buttons=el('initialWork'),caption=el('dispatchTitle'),line=el('firstLine')
@@ -781,20 +849,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <canvas id="cine" aria-label="左右拖动观察场景"></canvas><div id="marks"></div><div id="held" hidden></div><div id="grade"></div><div id="night"></div>
 <div id="tendrils" hidden></div>
 <header><button id="badge" title="打开手记"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" d="M20 0l2.4 15 10-7-7 10L40 20l-15 2.5 7 10-10-7L20 40l-2.3-15-10 7 7-10L0 20l15-2.5-7-10 10 7Z"/></svg><span id="place">北极工坊</span></button>
-<nav><button data-act="help" id="guide">玩法</button><button id="sound">声音关</button><button id="log">手记</button><button id="prefs" aria-label="设置">···</button></nav></header>
+<nav><button data-act="way" id="guide">下一步</button><button id="sound">声音关</button><button id="log">手记</button><button id="prefs" aria-label="设置">···</button></nav></header>
 <aside id="rotateNote" role="status" hidden><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="2" y="10" width="19" height="11" rx="2.5"/><path d="M5 14v3M19 8a8 8 0 0 0-10-5L6 5m.3-4L6 5l4 .6"/></svg><span>横过手机玩，视野更宽</span><button id="rotateOK" aria-label="关闭提示">×</button></aside>
+<div id="speechCue" hidden></div><div id="wayLight" hidden aria-hidden="true"></div><section id="turnScene" hidden aria-live="polite"></section>
 <div id="notice" role="status"></div>
 <section id="site" hidden>
  <div id="signs"></div>
  <div id="siteBar"><b id="placeName"></b><span id="siteGoal"></span><span id="siteHints"><button id="siteTip" data-act="helpSite">提示</button><button id="retryRoad" data-act="retrySite">重来</button></span><button id="streetNext" data-act="streetNext">步行换户</button><button id="routeGo" data-act="routeGo">跟跑</button><button id="siteReturn" data-act="roomSite">走回家</button></div>
  <div id="siteBottom"><div id="siteCaption" aria-live="polite"></div>
  <button id="siteUse" data-act="useSite">靠近</button>
- <div id="siteFinish" hidden><button id="siteEcho" data-act="drift">听窗外</button><button data-act="ask">追问</button><button data-act="judge" class="hot">现场裁决</button></div></div>
+ <div id="siteFinish" hidden><button id="siteTurn" data-act="turn" class="hot">当场验证</button><button id="siteEcho" data-act="drift">听窗外</button><button data-act="ask">追问</button><button data-act="judge">现场裁决</button></div></div>
 </section>
 <section id="work"  hidden><div id="workHead"><b id="workLabel"></b><span id="workGauge"></span></div><div id="workFoot"><div id="workWords"><div id="workLine" aria-live="polite"></div><div id="helpLine"></div></div><div id="workTools"></div></div></section>
 <div id="moves"  hidden></div><div id="field"></div><div id="helm" hidden><div id="pilot"></div><div id="pad"><i></i></div><div id="heights"><button id="lift">升</button><button id="drop">降</button></div></div>
 <div class="panel" id="sheet" hidden></div><div id="hud"></div>
-<div id="cover"><div class="cap">逆 雪　 ／　七 桥 镇 的 十 三 扇 窗</div><h1>好孩子名单</h1><p id="opener">核对十二户孩子的证词。第十三封信，写给你。</p><div class="actions"><button class="hot" id="start">开始巡游</button><button id="freeNight">黑潮漫游</button><button id="quick">选户练习</button><button id="resume" hidden>继续值夜</button></div></div>
+<div id="cover"><div class="cap">逆 雪　 ／　七 桥 镇 的 十 三 扇 窗</div><h1>好孩子名单</h1><p id="opener">十二户孩子，十三封信。查清动机，再给出你的裁决。</p><div class="actions"><button class="hot" id="start">开始巡游</button><button id="freeNight">黑潮漫游</button><button id="quick">选户练习</button><button id="resume" hidden>继续值夜</button></div></div>
 <div id="curtain"></div>
 <dialog id="dlg"><div class="row"><div id="tag"></div><button id="close" aria-label="关闭">×</button></div><div id="pages"></div></dialog>
 <section id="depthRun" hidden>
