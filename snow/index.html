@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#090e14"><title>好孩子名单 · 逆雪</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#090e14"><link rel="icon" href="data:,"><title>好孩子名单 · 逆雪</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--gold:#f3cf91;--snow:#fff5db;--line:#f3c68656;--dark:#0c1319;--ser:Book,'Songti SC',serif;--pad:clamp(16px,3vw,62px);--bot:max(env(safe-area-inset-bottom),16px)}
 body{margin:0;background:#090e14;color:var(--snow);font:16px/1.63 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;overscroll-behavior:none;user-select:none}
@@ -563,7 +563,95 @@ dialog:has(.reasonView){width:min(810px,96vw)}
  #siteBottom.readyToQuestion #siteCaption,#siteBottom:not(.readyToQuestion) #siteCaption{width:92vw;max-width:92vw}
 }
 
-</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-ad401b01cc.js"><!--The MIT License
+
+#yardInfo{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:9px 18px;color:#ffe1ac;border:1px solid #e3c48b66;border-radius:4px;background:#081420d9;z-index:5;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+#bellTime{color:#f8f2e6;border-left:1px solid #dca86270;padding-left:16px;min-width:85px}
+#stage.training :is(#log,#guide,#prefs){display:none}
+#stage.training #hud strong{display:inline-block;background:#07131fe3;padding:.5em 1em;border-left:2px solid var(--gold);max-width:60vw}
+#stage.training #field{top:max(72px,env(safe-area-inset-top))}
+#stage.training #hud .actions:empty{display:none}
+@media(max-height:500px),(max-width:700px){
+ #yardInfo{font-size:13px;top:max(10px,env(safe-area-inset-top));padding:7px 12px;gap:8px}
+ #bellTime{min-width:64px;padding-left:10px}
+ #stage.training #field{top:54px}
+ #stage.training #hud strong{font-size:14px}
+}
+@media(orientation:portrait){#yardInfo{top:72px}#stage.training #field{top:116px}#stage.training #hud strong{max-width:92vw}}
+
+/* The letters are composed over live room portraits. Keep the stage draggable. */
+#stage.reading :is(header,#hud,#moves,#field,#notice,#speechCue,#wayLight,#helm){display:none!important}
+#letters{position:fixed;inset:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,#06101efa 0%,#071324d9 24%,#0b162760 44%,transparent 60%),linear-gradient(0deg,#020712f5,transparent 22%,transparent 81%,#030b1ba3);font-family:var(--ser);--margin:max(5vw,env(safe-area-inset-left))}
+#letters button,#postTabs{pointer-events:auto}
+#postHead,#postNav{position:absolute;left:var(--margin);right:max(5vw,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between}
+#postHead{top:max(4.5vh,env(safe-area-inset-top));font-size:clamp(13px,1.34vw,21px);color:var(--gold);letter-spacing:.15em}
+#postHead button{font-size:14px;padding:7px 16px;min-height:38px;background:#070e1da8}
+#postPage{position:absolute;top:48%;left:var(--margin);width:min(36vw,540px);transform:translateY(-50%);text-shadow:0 2px 9px #030916}
+.postNo{font:500 clamp(13px,1.3vw,19px)/1.5 var(--ser);letter-spacing:.16em;color:#f4d49e}
+#postPage h2{font-size:clamp(44px,9vh,105px);letter-spacing:.14em;color:#ffefcb;margin:.17em 0 .07em}
+.postWish{color:#f7c987;letter-spacing:.1em;font-size:clamp(15px,2.2vh,24px)}
+#postLine{font:clamp(17px,2.76vh,29px)/1.73 var(--ser);min-height:4.4em;padding-top:.72em;letter-spacing:.05em;margin:.83em 0;border-top:1px solid #eec88066;text-wrap:pretty}
+.postButtons{display:flex;gap:10px}.postButtons button{padding:.66em 1.45em;font-size:clamp(15px,1.35vw,21px)}
+#postPage small{display:block;color:#c0c1c7;font:13px/1.4 system-ui;letter-spacing:.06em;margin-top:1em}
+#postNav{bottom:max(4vh,env(safe-area-inset-bottom));justify-content:center;gap:1.4vw}
+#postNav>button{min-width:45px;padding:0;border-color:#ffdf994a;border-radius:50%;font:27px serif}
+#postTabs{position:relative;display:flex;overflow-x:auto;min-width:0;scrollbar-width:none;touch-action:pan-x;overscroll-behavior:contain}
+#postTabs button{padding:6px 1.03vw;font-size:clamp(14px,1.23vw,21px);white-space:nowrap;border:0;border-bottom:1px solid #e7c99477;border-radius:0;background:none;color:#dfd8c9;touch-action:pan-x}
+#postTabs button[aria-pressed=true],#postTabs button:hover{background:linear-gradient(transparent,#fac16736);color:#ffe09c}
+#stage.room:not(.outdoors) #field:not(.isOpen) button[data-act=postOpen]{display:block}
+@media(max-height:550px) and (orientation:landscape){
+ #postHead{top:3vh}#postHead button{min-height:32px;padding:4px 10px}
+ #postPage{width:42vw;top:47%}#postPage h2{font-size:9vh;line-height:1.16}
+ #postLine{font-size:clamp(13px,3.84vh,18px);line-height:1.45;min-height:3.55em;margin:.5em 0;padding-top:.44em}
+ #postPage small{font-size:11px;margin-top:.55em}
+ #postNav{bottom:2vh}#postNav button,.postButtons button{min-height:34px}#postNav>button{min-width:35px}
+ .postButtons button{font-size:14px;padding:6px 13px}
+}
+@media(max-aspect-ratio: 92/100){
+ #letters{background:linear-gradient(0deg,#040a14fc 10%,#081225ef 30%,transparent 60%,transparent 80%,#030918be)}
+ #postHead{top:max(2.3vh,env(safe-area-inset-top));font-size:12px}
+ #postPage{top:auto;bottom:13%;width:90vw;transform:none}
+ #postPage h2{font-size:clamp(31px,5vh,54px);display:inline-block;margin:4px .38em 0 0}
+ .postWish{display:inline}#postLine{margin:.42em 0;font-size:16px;padding-top:.38em;line-height:1.5;min-height:3.54em}
+ #postPage small{font-size:12px;margin-top:.6em}
+ #postTabs button{padding-inline:12px}#postNav{bottom:max(3vh,env(safe-area-inset-bottom))}
+}
+#lampQuest{position:absolute;top:max(calc(4% + 49px),calc(env(safe-area-inset-top) + 53px));left:max(4vw,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;padding:4px 14px 5px 0;text-shadow:0 2px 5px #000;background:linear-gradient(90deg,#04132144,#071420a8,transparent);font:14px/1.5 var(--ser)}
+#lampQuest b{font-weight:400}#lampQuest span{font:19px serif;color:var(--b)}
+#lampQuest[data-count="3"] span{filter:drop-shadow(0 0 7px #ff9811)}
+#stage.rekindled #grade{background:radial-gradient(ellipse,#fee09806 47%,#a144002b),linear-gradient(#040814c4,transparent 26%,transparent 75%,#04111cd7)}
+#claws button:disabled{background:conic-gradient(#050e1ef5 var(--cool,0deg),#226373c9 0);opacity:.79}
+#claws button:disabled small{color:#fff;font-variant-numeric:tabular-nums}
+@media(max-height:475px){#lampQuest{top:calc(4% + 36px);font-size:12px}#lampQuest span{font-size:14px}}
+@media(orientation:portrait){#lampQuest{top:max(calc(4% + 64px),calc(env(safe-area-inset-top) + 71px));font-size:12px}}
+#lampGuide{position:absolute;left:50%;top:max(calc(4vh + 50px),calc(env(safe-area-inset-top) + 55px));transform:translateX(-50%);border-block:1px solid #ffd98e69;letter-spacing:.05em;background:#0b1222bd;color:#ffe7b2;font-size:14px;white-space:nowrap;padding:5px 15px}
+#crosshair.seen{opacity:.45}
+@media(max-height:475px){#lampGuide{font-size:12px;top:calc(4vh + 35px)}}
+@media(max-width:680px){#lampGuide{top:calc(4% + 88px);font-size:12px}}
+#stage.home:not(.training) #field{top:max(13vh,76px)}
+#stage.reading #rotateNote{display:none!important}
+@media(max-height:540px) and (orientation:landscape){
+ #stage.home:not(.training) #field{top:max(13vh,49px);flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:39vw;gap:4px}
+ #stage.home:not(.training) #field button{min-height:32px;font-size:12px;margin:0;padding:5px 8px}
+}
+@media(max-width:530px) and (orientation:portrait){
+ #stage.home:not(.training) #field{top:max(10vh,73px);max-width:52vw}
+ #postLine{min-height:4.5em}
+}
+
+/* Sound controls stay separate from the investigation and the save slot. */
+.mixPanel{margin:18px 0 12px;padding:10px 16px;border:1px solid #ffd99652;border-radius:9px}
+.mixPanel legend{font-size:15px;color:var(--gold);padding:0 .5em}
+.mixPanel label{display:flex;gap:14px;align-items:center;margin:5px 0;min-height:35px;font-size:15px}
+.mixPanel input{flex:1;min-width:60px;height:26px;touch-action:pan-x;accent-color:#efc47d;cursor:pointer}
+.mixPanel output{min-width:44px;text-align:right;font:14px system-ui;color:#ebd3a9;font-variant-numeric:tabular-nums}
+#postRead{color:#ffe2ad;background:#1d2a39db;font:14px var(--ser);min-height:32px;padding:4px 12px;vertical-align:middle;letter-spacing:.06em;border:1px solid #deb57180;border-radius:18px}
+#postRead::before{content:'▶';font:10px system-ui;margin-right:6px}
+#postRead.active::before{content:'■'}
+#postRead:hover,#postRead.active{color:#132033;background:#f8d79f}
+#postSound{margin-right:5px}
+@media(max-width:530px){#postHead{letter-spacing:0}#postHead button{padding-inline:8px;font-size:13px}#postSound{margin-right:1px}}
+@media(max-height:510px){#postRead{min-height:25px;font-size:12px;padding:3px 9px}}
+</style><meta name="description" content="驾雪橇穿越七桥镇，倾听十二户的证词。适合手机横屏游玩。"><link rel="preload" as="script" href="night-ef67b2e343.js"><!--The MIT License
 
 Copyright © 2010-2024 three.js authors
 
@@ -752,7 +840,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></section>
 <script>
 (()=>{
- const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,443394],"north":[443394,37238],"tiles":[480632,33870],"cape":[514502,34750],"clothwork":[549252,10764],"reindeer":[560016,8422],"pine":[568438,53394],"wall":[621832,19942],"room0":[641774,21094],"room1":[662868,16344],"room2":[679212,20606],"moon":[699818,9662],"mountains":[709480,151266]},"core":[["dawn-e0798b280b.bin",0,393216],["dawn-ffd35621d0.bin",393216,393216],["dawn-653979e526.bin",786432,74314]],"later":["friends-955cc4f042.bin",860746,428461],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","reindeer":"reindeer-548b844188.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":860746,"font":"ink-c536974966.woff2","program":"night-ad401b01cc.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
+ const {low,core,later,bytes,hd,font,program,info}={"low":{"male":[0,809112],"uniform":[809112,218994],"team":[1028106,809715],"north":[1837821,37238],"tiles":[1875059,33870],"cape":[1908929,34750],"clothwork":[1943679,17598],"pine":[1961277,53394],"wall":[2014671,19942],"room0":[2034613,21094],"room1":[2055707,16344],"room2":[2072051,20606],"moon":[2092657,9662],"mountains":[2102319,151266]},"core":[["dawn-87b82a7ea9.bin",0,393216],["dawn-6f7af28a01.bin",393216,393216],["dawn-e6106d58a5.bin",786432,393216],["dawn-acdb8686bc.bin",1179648,393216],["dawn-d372a2eaf4.bin",1572864,393216],["dawn-71dafa9d87.bin",1966080,287505]],"later":["friends-a721003a36.bin",2253585,835030],"hd":{"north":"north-cea4ed3b8e.webp","tiles":"tiles-5da101a8af.webp","cape":"cape-d8632e479c.webp","clothwork":"clothwork-b97ad7f7d6.webp","pine":"pine-05daf3861e.webp","wall":"wall-67db7ab245.webp","room0":"room0-5c56f74901.webp","room1":"room1-47324d55db.webp","room2":"room2-b6aeecbda4.webp"},"bytes":2253585,"font":"ink-c536974966.woff2","program":"night-ef67b2e343.js","info":[["面包房","卢卡","一场雪","少了一块给驯鹿的饼干"],["修表铺","艾达","准时怀表","全镇最慢的七分钟"],["玩具铺","西蒙","木马","一个从不说谎的人"],["林场","榛子","银鹿哨","从林子里走回来的脚印"],["唱诗班","诺艾","八音盒","五个人的第六个声部"],["桥头小屋","托比","信号灯","有人砸破了末班车的窗"],["车站长家","米娅","返程票","独生女挂了两只袜子"],["灯塔","莱娜","随行灯","门背后写着你上一次的裁决"],["空旅馆","小满","客房钥匙","空椅子前的点心还热着"],["玻璃温室","罗文","白山茶","一朵会告状的花"],["钟楼","伊芙","发条钥匙","停在午夜前的钟摆"],["雪橇棚","冬青","北极邮戳","袋底多出一封写给你的信"]]}
  const el=id=>document.getElementById(id),root=el('loadingSnow'),bar=root.querySelector('progress'),label=el('introStatus'),retry=el('trySnow')
  window.addEventListener('resize',()=>{root.scrollTop=0;root.scrollLeft=0})
  const buttons=el('initialWork'),caption=el('dispatchTitle'),line=el('firstLine')
@@ -760,14 +848,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  try{save=!!JSON.parse(localStorage.getItem('seven-night-trip-1'))}catch{}
  const stationDemo=new URLSearchParams(location.search).get('scene')==='6'
  const freeRoam=new URLSearchParams(location.search).get('mode')==='hunt'
- if(stationDemo||freeRoam)save=true
+ const training=new URLSearchParams(location.search).get('mode')==='yard'
+ const letters=new URLSearchParams(location.search).get('mode')==='letters'
+ if(stationDemo||freeRoam||letters)save=true
+ if(training){
+  save=false;buttons.hidden=true;caption.textContent='雪地试跑'
+  line.textContent='为驯鹿找回三枚铜铃。第二枚挂得高，要跳起来拿。练习不会写入巡游存档。'
+ }
  const initial=save?bytes+later[2]:bytes
  if(save){core.push(later);low.female=later.slice(1);buttons.hidden=true;line.textContent='已找到本机的值夜记录。'}
+ if(letters){caption.textContent='十二封来信';line.textContent='翻看七桥镇的来信，见见写信的人。练习不会改变巡游存档。'}
  if(stationDemo){caption.textContent='七桥东街';line.textContent=new URLSearchParams(location.search).has('walk')?'从托比家出发　·　跟他跑过道口，追上末班车。':'在北极喂过驯鹿　·　乘雪橇去托比家。'}
  if(freeRoam){
   root.querySelector('.postmark').lastChild.textContent='七桥镇　／　自由漫游'
   caption.textContent='深渊行者'
-  line.textContent='拖动左侧摇杆移动。点人抓取，抓住后可松开或吞噬。这里的操作不会写进主线。'
+  line.textContent='追上镇民，抓住后松开。连续放走三位不同的镇民，点亮黑潮里的灯。练习不写入主线。'
  }
  const picks={id:0,checked:false,packed:false}
  function addButton(text,fn,hot){
@@ -921,10 +1016,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   used=true;failed=false;retry.hidden=true;label.textContent=freeRoam?'正在连接小镇':stationDemo?'正在连接车站':'正在连接工坊'
   try{
     await Promise.all(core.map(download))
-    bar.value=97;label.textContent=freeRoam?'正在唤醒黑潮':stationDemo?'正在点亮站台':'正在点亮工坊'
+    bar.value=97;label.textContent=letters?'正在拆开来信':freeRoam?'正在唤醒黑潮':stationDemo?'正在点亮站台':'正在点亮工坊'
     await Promise.all(Object.entries(low).map(async([key,[begin,n]])=>{
       const view=data.subarray(begin,begin+n)
-      if(key==='male'||key==='female'){bank.resources[key]=view;return}
+      if(['male','female','uniform','team'].includes(key)){bank.resources[key]=view;return}
       const url=URL.createObjectURL(new Blob([view],{type:'image/webp'}))
       if(key==='moon'||key==='mountains'){bank.resources[key]=url;return}
       const img=new Image();img.src=url
@@ -951,6 +1046,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <nav><button data-act="way" id="guide">下一步</button><button id="sound">声音关</button><button id="log">手记</button><button id="prefs" aria-label="设置">···</button></nav></header>
 <aside id="rotateNote" role="status" hidden><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="2" y="10" width="19" height="11" rx="2.5"/><path d="M5 14v3M19 8a8 8 0 0 0-10-5L6 5m.3-4L6 5l4 .6"/></svg><span>横过手机玩，视野更宽</span><button id="rotateOK" aria-label="关闭提示">×</button></aside>
 <div id="speechCue" hidden></div><div id="wayLight" hidden aria-hidden="true"></div><section id="turnScene" hidden aria-live="polite"></section>
+<section id="letters" aria-label="十二封来信" hidden>
+<div id="postHead"><span>✧　七桥镇　 /　 十二封来信</span><div><button id="postSound">声音开</button> <button data-act="postExit">收起信件</button></div></div>
+<div id="postPage" aria-live="polite"></div>
+<div id="postNav"><button data-act="postPrev" aria-label="上一封">‹</button><div id="postTabs"></div><button data-act="postNext" aria-label="下一封">›</button></div>
+</section>
+<div id="yardInfo" hidden><span id="bellCount"></span><span id="bellTime"></span></div>
 <div id="notice" role="status"></div>
 <section id="site" hidden>
  <div id="signs"></div>
@@ -962,13 +1063,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="work"  hidden><div id="workHead"><b id="workLabel"></b><span id="workGauge"></span></div><div id="workFoot"><div id="workWords"><div id="workLine" aria-live="polite"></div><div id="helpLine"></div></div><div id="workTools"></div></div></section>
 <div id="moves"  hidden></div><div id="field"></div><div id="helm" hidden><div id="pilot"></div><div id="pad"><i></i></div><div id="heights"><button id="lift">升</button><button id="drop">降</button></div></div>
 <div class="panel" id="sheet" hidden></div><div id="hud"></div>
-<div id="cover"><div class="cap">逆 雪　 ／　七 桥 镇 的 十 三 扇 窗</div><h1>好孩子名单</h1><p id="opener">十二户孩子，十三封信。查清动机，再给出你的裁决。</p><div class="actions"><button class="hot" id="start">开始巡游</button><button id="freeNight">黑潮漫游</button><button id="quick">选户练习</button><button id="resume" hidden>继续值夜</button></div></div>
+<div id="cover"><div class="cap">逆 雪　 ／　七 桥 镇 的 十 三 扇 窗</div><h1>好孩子名单</h1><p id="opener">十二户孩子，十三封信。查清动机，再给出你的裁决。</p><div class="actions"><button class="hot" id="start">开始巡游</button><button id="freeNight">黑潮漫游</button><button data-act="trainYard">工坊试跑</button><button data-act="postOpen">十二封来信</button><button id="quick">选户练习</button><button id="resume" hidden>继续值夜</button></div></div>
 <div id="curtain"></div>
 <dialog id="dlg"><div class="row"><div id="tag"></div><button id="close" aria-label="关闭">×</button></div><div id="pages"></div></dialog>
 <section id="depthRun" hidden>
  <div class="tideTop"><div><b id="tideStreet"></b><span id="souls"></span></div>
  <div class="nightKeys"><button id="hush" aria-label="切换声音"></button><button id="returnCoat">收起变身</button></div></div>
- <div id="crosshair"><i></i></div><div id="lure"></div>
+ <div id="lampQuest"><span aria-hidden="true">◇ ◇ ◇</span><b>放走三位不同的镇民</b></div>
+ <div id="lampGuide" hidden></div><div id="crosshair"><i></i></div><div id="lure"></div>
  <div id="orders"><b id="huntWord"></b><small id="huntHelp"></small></div>
  <div id="claws">
  <button id="bellow" aria-label="深海咆哮　逼出藏身者"><svg viewBox="0 0 48 48"><path d="M24 6q-4 13-12 21l12-5 12 5Q28 19 24 6ZM8 19q-13 14 12 19M40 19q13 14-12 19M14 29q10 6 20 0M4 38q20 12 40 0"/></svg><small>咆哮</small></button>
